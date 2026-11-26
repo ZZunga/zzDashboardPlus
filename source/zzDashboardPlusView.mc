@@ -137,7 +137,11 @@ class zzDashboardPlusView extends WatchUi.DataField {
     hidden var Z_decimal = null;
     hidden var zThreshold = null;
     hidden var timerState = false;
-    hidden var showTitle = true;            // 칸이 낮으면 타이틀을 숨긴다 (값 글씨와 겹침)
+    hidden var mTitleOn = true;             // 이번 그리기에서 타이틀을 보이는지 (주행 중에는 숨긴다)
+    hidden var mFontSmall = null;           // 값 폰트. onLayout 에서 한 번만 올린다
+    hidden var mFontBig = null;             // 타이틀을 숨겼을 때 쓰는 큰 값 폰트
+    hidden var mCanBig = false;             // 칸이 큰 폰트를 담을 만큼 높은지
+    hidden var mBigWanted = false;          // 이번 그리기에서 큰 폰트를 쓰려는지
     hidden var _heading = 0.0;              // 진행/나침반 방향 (도). 값이 없으면 마지막 값 유지
 
     // 남은거리 (zzJourneyPlus 와 같은 방식)
@@ -448,10 +452,14 @@ class zzDashboardPlusView extends WatchUi.DataField {
 
         getDeviceModels(dc.getWidth(), dc.getHeight());
 
-        // 칸이 낮으면 타이틀이 값 글씨와 겹친다 (10분할 한 칸 등).
-        // 겹치지 않을 만큼 높을 때만 타이틀을 표시한다. 주행/일시정지와 상관없이 늘 같다.
-        var fh = Graphics.getFontHeight(WatchUi.loadResource(Rez.Fonts.mainFont));
-        showTitle = (dc.getHeight() >= fh * 2);
+        // 값 폰트는 여기서 한 번만 올린다 (예전에는 그릴 때마다 loadResource 를 불렀다)
+        mFontSmall = WatchUi.loadResource(Rez.Fonts.mainFont);
+
+        // 주행 중에는 타이틀을 숨기고 값을 크게 쓴다. 큰 폰트가 칸에 들어갈 때만.
+        // 한 칸에 값이 위아래로 둘이라 칸 높이의 절반이 한 줄 높이보다 커야 한다.
+        mFontBig = WatchUi.loadResource(Rez.Fonts.bigFont);
+        mCanBig = (dc.getHeight() >= Graphics.getFontHeight(mFontBig) * 2);
+        if (!mCanBig) { mFontBig = null; }      // 안 쓰면 메모리에서 내린다
 
         switch (gFieldMode) {
             case _singleField:
@@ -2406,6 +2414,11 @@ class zzDashboardPlusView extends WatchUi.DataField {
         themedItems[:lowerData1].setColor(colors[:textColor]);
         themedItems[:lowerData2].setColor(colors[:textColor]);
 
+        // 주행 중에는 항목 이름을 숨기고 값을 크게 쓴다 (원래 zzDashboard 동작).
+        // 멈추면 칸 크기와 상관없이 모든 화면에서 이름이 다시 나온다.
+        mTitleOn = !timerState;
+        mBigWanted = mCanBig && !mTitleOn;
+
         themedItems[:upperData].setVisible(false);
         themedItems[:upperData1].setVisible(false);
         themedItems[:upperData2].setVisible(false);
@@ -2416,9 +2429,13 @@ class zzDashboardPlusView extends WatchUi.DataField {
         if (dUpperData != null) {
             themedItems[:uppertitle].setText(dUpperData[:title]);
             if (dUpperData[:mode] == _singleData) {
+                themedItems[:upperData].setFont(pickFont(dc, dUpperData, (width * 92) / 100));
                 themedItems[:upperData].setVisible(true);
                 themedItems[:upperData].setText(dUpperData[:text1]);
             } else {
+                var uFont = pickFont(dc, dUpperData, (width * 45) / 100);
+                themedItems[:upperData1].setFont(uFont);
+                themedItems[:upperData2].setFont(uFont);
                 themedItems[:upperData1].setVisible(true);
                 themedItems[:upperData2].setVisible(true);
                 themedItems[:upperData1].setText(dUpperData[:text1]);
@@ -2429,10 +2446,13 @@ class zzDashboardPlusView extends WatchUi.DataField {
         if (dLowerData != null) {
             themedItems[:lowertitle].setText(dLowerData[:title]);
             if (dLowerData[:mode] == _singleData) {
+                // 추가 데이터가 오른쪽에 함께 나오면 값이 쓸 수 있는 폭이 좁다
+                var lFont = pickFont(dc, dLowerData, (width * (mShowExtraData ? 60 : 92)) / 100);
+                themedItems[:lowerData].setFont(lFont);
                 themedItems[:lowerData].setVisible(true);
                 themedItems[:lowerData].setText(dLowerData[:text1]);
-                if (mShowExtraData) { 
-                    var font = WatchUi.loadResource(Rez.Fonts.mainFont);
+                if (mShowExtraData) {
+                    var font = lFont;
                     var textWidth = dc.getTextWidthInPixels(dLowerData[:text1], font);
                     themedItems[:lowerData].locX = width * 0.03 + textWidth * 0.5;
                     var font2 = Graphics.FONT_XTINY;
@@ -2444,6 +2464,9 @@ class zzDashboardPlusView extends WatchUi.DataField {
                     }
                 }
             } else {
+                var lFont2 = pickFont(dc, dLowerData, (width * 45) / 100);
+                themedItems[:lowerData1].setFont(lFont2);
+                themedItems[:lowerData2].setFont(lFont2);
                 themedItems[:lowerData1].setVisible(true);
                 themedItems[:lowerData2].setVisible(true);
                 themedItems[:lowerData1].setText(dLowerData[:text1]);
@@ -2452,10 +2475,8 @@ class zzDashboardPlusView extends WatchUi.DataField {
             }
         }
 
-        // 타이틀은 주행 중에도 계속 표시한다. 칸이 낮아 값과 겹칠 때만 숨긴다.
-        // (예전에는 타이머가 돌면 숨기고, 한 번 숨기면 일시정지해도 다시 나오지 않았다)
-        themedItems[:uppertitle].setVisible(showTitle);
-        themedItems[:lowertitle].setVisible(showTitle);
+        themedItems[:uppertitle].setVisible(mTitleOn);
+        themedItems[:lowertitle].setVisible(mTitleOn);
 
         View.onUpdate(dc);
 
@@ -2473,6 +2494,15 @@ class zzDashboardPlusView extends WatchUi.DataField {
 
     }
 
+    // 값에 쓸 폰트를 고른다. 큰 폰트로 썼을 때 limit 보다 넓어지면 작은 폰트로 돌아간다
+    private function pickFont(dc, d, limit) {
+        if (!mBigWanted) { return mFontSmall; }
+        if (dc.getTextWidthInPixels(d[:text1], mFontBig) > limit) { return mFontSmall; }
+        if (d[:mode] != _singleData
+            && dc.getTextWidthInPixels(d[:text2], mFontBig) > limit) { return mFontSmall; }
+        return mFontBig;
+    }
+
     function drawExtraData(dc, colors) {
 
         var width = dc.getWidth();
@@ -2481,34 +2511,34 @@ class zzDashboardPlusView extends WatchUi.DataField {
         dc.setColor(colors[:textColor], -1);
         switch (mExtraData) {
             case _HRZ:
-                if (showTitle) {
+                if (mTitleOn) {
                     dc.drawText(width * 0.97, height * 0.52, Graphics.FONT_XTINY, "HRZ" , Graphics.TEXT_JUSTIFY_RIGHT);
                 }
-                dc.drawText(width * 0.97, height * 0.78, WatchUi.loadResource(Rez.Fonts.mainFont), currentZone , Graphics.TEXT_JUSTIFY_RIGHT|Graphics.TEXT_JUSTIFY_VCENTER);
+                dc.drawText(width * 0.97, height * 0.78, mFontSmall, currentZone , Graphics.TEXT_JUSTIFY_RIGHT|Graphics.TEXT_JUSTIFY_VCENTER);
                 break;
             case _PWZ:
-                if (showTitle) {
+                if (mTitleOn) {
                     dc.drawText(width * 0.97, height * 0.52, Graphics.FONT_XTINY, "PWZ" , Graphics.TEXT_JUSTIFY_RIGHT);
                 }
-                dc.drawText(width * 0.97, height * 0.78, WatchUi.loadResource(Rez.Fonts.mainFont), currentZone , Graphics.TEXT_JUSTIFY_RIGHT|Graphics.TEXT_JUSTIFY_VCENTER);
+                dc.drawText(width * 0.97, height * 0.78, mFontSmall, currentZone , Graphics.TEXT_JUSTIFY_RIGHT|Graphics.TEXT_JUSTIFY_VCENTER);
                 break;
             case _Wind:
                 drawWindArrow(dc, colors, width * 0.9, height * 0.75, 
                     width * 0.07, dExtraData[1]);
                 break;
             case _Grade:
-                if (showTitle) {
+                if (mTitleOn) {
                     dc.drawText(width * 0.97, height * 0.52, Graphics.FONT_XTINY, "Grade" , Graphics.TEXT_JUSTIFY_RIGHT);
                 }
                 var gRound = 0.5;                       // 내리막은 내림이 아니라 반올림
                 if (grade[1] < 0) { gRound = -0.5; }
-                dc.drawText(width * 0.97, height * 0.78, WatchUi.loadResource(Rez.Fonts.mainFont), (grade[1] + gRound).format("%d") , Graphics.TEXT_JUSTIFY_RIGHT|Graphics.TEXT_JUSTIFY_VCENTER);
+                dc.drawText(width * 0.97, height * 0.78, mFontSmall, (grade[1] + gRound).format("%d") , Graphics.TEXT_JUSTIFY_RIGHT|Graphics.TEXT_JUSTIFY_VCENTER);
                 break;
             case _Heartrate:
-                if (showTitle) {
+                if (mTitleOn) {
                     dc.drawText(width * 0.97, height * 0.52, Graphics.FONT_XTINY, "HR" , Graphics.TEXT_JUSTIFY_RIGHT);
                 }
-                dc.drawText(width * 0.97, height * 0.78, WatchUi.loadResource(Rez.Fonts.mainFont), dExtraData[0] , Graphics.TEXT_JUSTIFY_RIGHT|Graphics.TEXT_JUSTIFY_VCENTER);
+                dc.drawText(width * 0.97, height * 0.78, mFontSmall, dExtraData[0] , Graphics.TEXT_JUSTIFY_RIGHT|Graphics.TEXT_JUSTIFY_VCENTER);
                 break;
             default:
         }
