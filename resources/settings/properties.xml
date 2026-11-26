@@ -1,0 +1,41 @@
+<properties>
+
+    <property id="appVersion" type="string">1.0.1</property>
+
+    <property id="upperData" type="number">6</property>
+    <property id="lowerData" type="number">16</property>
+
+    <property id="limitSpeed" type = "double">15.0</property>
+    <property id="goadDistance" type = "number">200</property>
+
+    <!-- 배경색: 0=기기 화면색에 맞춤(기본) 1=검정/흰색 그대로 2=투명(안 칠함) -->
+    <property id="bgMode" type="number">0</property>
+
+    <property id="showExtraData" type="boolean">true</property>
+    <property id="extraData" type="number">0</property>
+    <property id="showHeartZoneBar" type="boolean">true</property>
+    <property id="showPowerZoneBar" type="boolean">false</property>
+
+    <property id="maxHeartRate" type = "number">180</property>
+    <property id="calcHeartZone" type ="boolean">true</property>
+    <property id="calcTypeHZ" type="number">0</property>
+    <property id="manualHeartZone" type ="boolean">false</property>
+    <property id="hrZone1minValue" type ="number">130</property>
+    <property id="hrZone1maxValue" type ="number">160</property>
+    <property id="hrZone2maxValue" type ="number">178</property>
+    <property id="hrZone3maxValue" type ="number">190</property>
+    <property id="hrZone4maxValue" type ="number">200</property>
+    <property id="hrZone5maxValue" type ="number">214</property>
+
+    <property id="FTP" type = "number">200</property>
+    <property id="calcPowerZone" type ="boolean">true</property>
+    <property id="calcTypePZ" type="number">0</property>
+    <property id="manualPowerZone" type ="boolean">false</property>
+    <property id="Zone1maxValue" type ="number">110</property>
+    <property id="Zone2maxValue" type ="number">150</property>
+    <property id="Zone3maxValue" type ="number">180</property>
+    <property id="Zone4maxValue" type ="number">210</property>
+    <property id="Zone5maxValue" type ="number">240</property>
+    <property id="Zone6maxValue" type ="number">300</property>
+
+</properties>

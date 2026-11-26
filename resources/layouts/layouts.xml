@@ -1,0 +1,38 @@
+<layouts>
+    <!-- A generic, single layout. -->
+    <layout id="singleLayout">
+        <drawable class="Background" />
+        <label id="titleU" x="50%" y="0%" color="Gfx.COLOR_LT_GRAY" justification="Gfx.TEXT_JUSTIFY_CENTER" font="Gfx.FONT_XTINY" />
+        <label id="valueU" x="50%" y="26%" color="Gfx.COLOR_WHITE" justification="Gfx.TEXT_JUSTIFY_CENTER|Gfx.TEXT_JUSTIFY_VCENTER" font="@Fonts.mainFont" />
+        <label id="value1U" x="3%" y="26%" color="Gfx.COLOR_WHITE" justification="Gfx.TEXT_JUSTIFY_LEFT|Gfx.TEXT_JUSTIFY_VCENTER" font="@Fonts.mainFont" />
+        <label id="value2U" x="97%" y="26%" color="Gfx.COLOR_WHITE" justification="Gfx.TEXT_JUSTIFY_RIGHT|Gfx.TEXT_JUSTIFY_VCENTER" font="@Fonts.mainFont" />
+        <label id="titleL" x="50%" y="52%" color="Gfx.COLOR_LT_GRAY" justification="Gfx.TEXT_JUSTIFY_CENTER" font="Gfx.FONT_XTINY" />
+        <label id="valueL" x="50%" y="78%" color="Gfx.COLOR_WHITE" justification="Gfx.TEXT_JUSTIFY_CENTER|Gfx.TEXT_JUSTIFY_VCENTER" font="@Fonts.mainFont" />
+        <label id="value1L" x="3%" y="78%" color="Gfx.COLOR_WHITE" justification="Gfx.TEXT_JUSTIFY_LEFT|Gfx.TEXT_JUSTIFY_VCENTER" font="@Fonts.mainFont" />
+        <label id="value2L" x="97%" y="78%" color="Gfx.COLOR_WHITE" justification="Gfx.TEXT_JUSTIFY_RIGHT|Gfx.TEXT_JUSTIFY_VCENTER" font="@Fonts.mainFont" />
+    </layout>
+    <!-- A generic, double layout. -->
+    <layout id="doubleLayout">
+        <drawable class="Background" />
+        <label id="titleU" x="50%" y="0%" color="Gfx.COLOR_LT_GRAY" justification="Gfx.TEXT_JUSTIFY_CENTER" font="Gfx.FONT_XTINY" />
+        <label id="valueU" x="50%" y="26%" color="Gfx.COLOR_WHITE" justification="Gfx.TEXT_JUSTIFY_CENTER|Gfx.TEXT_JUSTIFY_VCENTER" font="@Fonts.mainFont" />
+        <label id="value1U" x="25%" y="26%" color="Gfx.COLOR_WHITE" justification="Gfx.TEXT_JUSTIFY_CENTER|Gfx.TEXT_JUSTIFY_VCENTER" font="@Fonts.mainFont" />
+        <label id="value2U" x="75%" y="26%" color="Gfx.COLOR_WHITE" justification="Gfx.TEXT_JUSTIFY_CENTER|Gfx.TEXT_JUSTIFY_VCENTER" font="@Fonts.mainFont" />
+        <label id="titleL" x="50%" y="52%" color="Gfx.COLOR_LT_GRAY" justification="Gfx.TEXT_JUSTIFY_CENTER" font="Gfx.FONT_XTINY" />
+        <label id="valueL" x="50%" y="78%" color="Gfx.COLOR_WHITE" justification="Gfx.TEXT_JUSTIFY_CENTER|Gfx.TEXT_JUSTIFY_VCENTER" font="@Fonts.mainFont" />
+        <label id="value1L" x="25%" y="78%" color="Gfx.COLOR_WHITE" justification="Gfx.TEXT_JUSTIFY_CENTER|Gfx.TEXT_JUSTIFY_VCENTER" font="@Fonts.mainFont" />
+        <label id="value2L" x="75%" y="78%" color="Gfx.COLOR_WHITE" justification="Gfx.TEXT_JUSTIFY_CENTER|Gfx.TEXT_JUSTIFY_VCENTER" font="@Fonts.mainFont" />
+    </layout>
+    <!-- A generic, quadruple layout. -->
+    <layout id="quadrupleLayout">
+        <drawable class="Background" />
+        <label id="titleU" x="50%" y="2%" color="Gfx.COLOR_LT_GRAY" justification="Gfx.TEXT_JUSTIFY_CENTER" font="Gfx.FONT_XTINY" />
+        <label id="valueU" x="50%" y="26%" color="Gfx.COLOR_WHITE" justification="Gfx.TEXT_JUSTIFY_CENTER|Gfx.TEXT_JUSTIFY_VCENTER" font="@Fonts.mainFont" />
+        <label id="value1U" x="25%" y="26%" color="Gfx.COLOR_WHITE" justification="Gfx.TEXT_JUSTIFY_CENTER|Gfx.TEXT_JUSTIFY_VCENTER" font="@Fonts.mainFont" />
+        <label id="value2U" x="75%" y="26%" color="Gfx.COLOR_WHITE" justification="Gfx.TEXT_JUSTIFY_CENTER|Gfx.TEXT_JUSTIFY_VCENTER" font="@Fonts.mainFont" />
+        <label id="titleL" x="50%" y="53%" color="Gfx.COLOR_LT_GRAY" justification="Gfx.TEXT_JUSTIFY_CENTER" font="Gfx.FONT_XTINY" />
+        <label id="valueL" x="50%" y="78%" color="Gfx.COLOR_WHITE" justification="Gfx.TEXT_JUSTIFY_CENTER|Gfx.TEXT_JUSTIFY_VCENTER" font="@Fonts.mainFont" />
+        <label id="value1L" x="25%" y="78%" color="Gfx.COLOR_WHITE" justification="Gfx.TEXT_JUSTIFY_CENTER|Gfx.TEXT_JUSTIFY_VCENTER" font="@Fonts.mainFont" />
+        <label id="value2L" x="75%" y="78%" color="Gfx.COLOR_WHITE" justification="Gfx.TEXT_JUSTIFY_CENTER|Gfx.TEXT_JUSTIFY_VCENTER" font="@Fonts.mainFont" />
+    </layout>
+</layouts>

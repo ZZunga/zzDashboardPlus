@@ -1,0 +1,197 @@
+<settings>
+    <setting propertyKey="@Properties.appVersion" title="@Strings.appVersion_title">
+        <settingConfig type="alphaNumeric" readonly="true" />
+    </setting>
+
+    <setting propertyKey="@Properties.upperData" title="@Strings.upperData_title">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.none_title</listEntry>
+            <listEntry value="1">@Strings.speed_title</listEntry>
+            <listEntry value="2">@Strings.speedAvg_title</listEntry>
+            <listEntry value="3">@Strings.speedAbs_title</listEntry>
+            <listEntry value="4">@Strings.speedLap_title</listEntry>
+            <listEntry value="5">@Strings.speedMax_title</listEntry>
+            <listEntry value="6">@Strings.speedPower3s_title</listEntry>
+            <listEntry value="7">@Strings.power3s_title</listEntry>
+            <listEntry value="8">@Strings.power3sAvg_title</listEntry>
+            <listEntry value="9">@Strings.power3sLap_title</listEntry>
+            <listEntry value="10">@Strings.power3sNP_title</listEntry>
+            <listEntry value="11">@Strings.power3sIF_title</listEntry>
+            <listEntry value="12">@Strings.cadence_title</listEntry>
+            <listEntry value="13">@Strings.cadenceAvg_title</listEntry>
+            <listEntry value="14">@Strings.cadenceLap_title</listEntry>
+            <listEntry value="15">@Strings.cadenceMax_title</listEntry>
+            <listEntry value="16">@Strings.cadenceHeartrate_title</listEntry>
+            <listEntry value="17">@Strings.heartrate_title</listEntry>
+            <listEntry value="18">@Strings.heartrateAvg_title</listEntry>
+            <listEntry value="19">@Strings.heartrateLap_title</listEntry>
+            <listEntry value="20">@Strings.heartrateMax_title</listEntry>
+            <listEntry value="21">@Strings.elapsedTime_title</listEntry>
+            <listEntry value="22">@Strings.timerTime_title</listEntry>
+            <listEntry value="23">@Strings.remainTime_title</listEntry>
+            <listEntry value="24">@Strings.etaTime_title</listEntry>
+            <listEntry value="25">@Strings.clockTime_title</listEntry>
+            <listEntry value="26">@Strings.elapsedDistance_title</listEntry>
+            <listEntry value="27">@Strings.goalDistance_title</listEntry>
+            <listEntry value="28">@Strings.nextDistance_title</listEntry>
+            <listEntry value="29">@Strings.bufferTime_title</listEntry>
+            <listEntry value="30">@Strings.gears_title</listEntry>
+            <listEntry value="31">@Strings.gearsCombo_title</listEntry>
+            <listEntry value="32">@Strings.altitude_title</listEntry>
+            <listEntry value="33">@Strings.grade_title</listEntry>
+            <listEntry value="34">@Strings.totalAscent_title</listEntry>
+            <listEntry value="35">@Strings.remainAscent_title</listEntry> 
+            <listEntry value="36">@Strings.ascentDifference_title</listEntry>
+        </settingConfig>
+    </setting>
+
+    <setting propertyKey="@Properties.lowerData" title="@Strings.lowerData_title">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.none_title</listEntry>
+            <listEntry value="1">@Strings.speed_title</listEntry>
+            <listEntry value="2">@Strings.speedAvg_title</listEntry>
+            <listEntry value="3">@Strings.speedAbs_title</listEntry>
+            <listEntry value="4">@Strings.speedLap_title</listEntry>
+            <listEntry value="5">@Strings.speedMax_title</listEntry>
+            <listEntry value="6">@Strings.speedPower3s_title</listEntry>
+            <listEntry value="7">@Strings.power3s_title</listEntry>
+            <listEntry value="8">@Strings.power3sAvg_title</listEntry>
+            <listEntry value="9">@Strings.power3sLap_title</listEntry>
+            <listEntry value="10">@Strings.power3sNP_title</listEntry>
+            <listEntry value="11">@Strings.power3sIF_title</listEntry>
+            <listEntry value="12">@Strings.cadence_title</listEntry>
+            <listEntry value="13">@Strings.cadenceAvg_title</listEntry>
+            <listEntry value="14">@Strings.cadenceLap_title</listEntry>
+            <listEntry value="15">@Strings.cadenceMax_title</listEntry>
+            <listEntry value="16">@Strings.cadenceHeartrate_title</listEntry>
+            <listEntry value="17">@Strings.heartrate_title</listEntry>
+            <listEntry value="18">@Strings.heartrateAvg_title</listEntry>
+            <listEntry value="19">@Strings.heartrateLap_title</listEntry>
+            <listEntry value="20">@Strings.heartrateMax_title</listEntry>
+            <listEntry value="21">@Strings.elapsedTime_title</listEntry>
+            <listEntry value="22">@Strings.timerTime_title</listEntry>
+            <listEntry value="23">@Strings.remainTime_title</listEntry>
+            <listEntry value="24">@Strings.etaTime_title</listEntry>
+            <listEntry value="25">@Strings.clockTime_title</listEntry>
+            <listEntry value="26">@Strings.elapsedDistance_title</listEntry>
+            <listEntry value="27">@Strings.goalDistance_title</listEntry>
+            <listEntry value="28">@Strings.nextDistance_title</listEntry>
+            <listEntry value="29">@Strings.bufferTime_title</listEntry>
+            <listEntry value="30">@Strings.gears_title</listEntry>
+            <listEntry value="31">@Strings.gearsCombo_title</listEntry>
+            <listEntry value="32">@Strings.altitude_title</listEntry>
+            <listEntry value="33">@Strings.grade_title</listEntry>
+            <listEntry value="34">@Strings.totalAscent_title</listEntry>
+            <listEntry value="35">@Strings.remainAscent_title</listEntry>
+            <listEntry value="36">@Strings.ascentDifference_title</listEntry>
+        </settingConfig>
+    </setting>
+
+    <setting propertyKey="@Properties.goadDistance" title="@Strings.targetDistance_title">
+        <settingConfig type="numeric" min="0" max="5000" />
+    </setting>
+    <setting propertyKey="@Properties.limitSpeed" title="@Strings.limitSpeed_title">
+        <settingConfig type="numeric" min="0" max="60" />
+    </setting>
+
+    <setting propertyKey="@Properties.showExtraData" title="@Strings.showExtraData_title">
+        <settingConfig type="boolean" />
+    </setting>
+    <setting propertyKey="@Properties.extraData" title="@Strings.extraData_title">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.extraWind</listEntry>
+            <listEntry value="1">@Strings.extraHRZ</listEntry>
+            <listEntry value="4">@Strings.extraHR</listEntry>
+            <listEntry value="2">@Strings.extraPWZ</listEntry>
+            <listEntry value="3">@Strings.extraGrade</listEntry>
+        </settingConfig>
+    </setting>
+
+    <setting propertyKey="@Properties.showHeartZoneBar" title="@Strings.showHeartZoneBar_title">
+        <settingConfig type="boolean" />
+    </setting>
+    <setting propertyKey="@Properties.calcHeartZone" title="@Strings.calcHeartZone_title">
+        <settingConfig type="boolean" />
+    </setting>
+    <setting propertyKey="@Properties.calcTypeHZ" title="@Strings.calcTypeHZ_title">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.DefaultHZ</listEntry>
+            <listEntry value="1">@Strings.JeoFrielHZ</listEntry>
+            <listEntry value="2">@Strings.AndrewCogganHZ</listEntry>
+            <listEntry value="3">@Strings.UsaCyclingHZ</listEntry>
+            <listEntry value="4">@Strings.BritishCyclingHZ</listEntry>
+            <listEntry value="5">@Strings.StravaHZ</listEntry>
+            <listEntry value="6">@Strings.GarminHZ</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.maxHeartRate" title="@Strings.maxHeartRate_title">
+        <settingConfig type="numeric" min="50" max="250" />
+    </setting>
+    <setting propertyKey="@Properties.manualHeartZone" title="@Strings.manualHeartZone_title">
+        <settingConfig type="boolean" />
+    </setting>
+    <setting propertyKey="@Properties.hrZone1minValue" title="@Strings.hrZone1minValue_title">
+        <settingConfig type="numeric" min="50" max="250" />
+    </setting>
+    <setting propertyKey="@Properties.hrZone1maxValue" title="@Strings.hrZone1maxValue_title">
+        <settingConfig type="numeric" min="50" max="250" />
+    </setting>
+    <setting propertyKey="@Properties.hrZone2maxValue" title="@Strings.hrZone2maxValue_title">
+        <settingConfig type="numeric" min="50" max="250" />
+    </setting>
+    <setting propertyKey="@Properties.hrZone3maxValue" title="@Strings.hrZone3maxValue_title">
+        <settingConfig type="numeric" min="50" max="250" />
+    </setting>
+    <setting propertyKey="@Properties.hrZone4maxValue" title="@Strings.hrZone4maxValue_title">
+        <settingConfig type="numeric" min="50" max="250" />
+    </setting>
+    <setting propertyKey="@Properties.hrZone5maxValue" title="@Strings.hrZone5maxValue_title">
+        <settingConfig type="numeric" min="50" max="250" />
+    </setting>
+
+    <setting propertyKey="@Properties.showPowerZoneBar" title="@Strings.showPowerZoneBar_title">
+        <settingConfig type="boolean" />
+    </setting>
+    <setting propertyKey="@Properties.calcPowerZone" title="@Strings.calcPowerZone_title">
+        <settingConfig type="boolean" />
+    </setting>
+    <setting propertyKey="@Properties.calcTypePZ" title="@Strings.calcTypePZ_title">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.DefaultPZ</listEntry>
+            <listEntry value="1">@Strings.StagesPZ</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.FTP" title="@Strings.FTP_title">
+        <settingConfig type="numeric" min="40" max="4000" />
+    </setting>
+    <setting propertyKey="@Properties.manualPowerZone" title="@Strings.manualPowerZone_title">
+        <settingConfig type="boolean" />
+    </setting>
+    <setting propertyKey="@Properties.Zone1maxValue" title="@Strings.Zone1maxValue_title">
+        <settingConfig type="numeric" min="40" max="4000" />
+    </setting>
+    <setting propertyKey="@Properties.Zone2maxValue" title="@Strings.Zone2maxValue_title">
+        <settingConfig type="numeric" min="40" max="4000" />
+    </setting>
+    <setting propertyKey="@Properties.Zone3maxValue" title="@Strings.Zone3maxValue_title">
+        <settingConfig type="numeric" min="40" max="4000" />
+    </setting>
+    <setting propertyKey="@Properties.Zone4maxValue" title="@Strings.Zone4maxValue_title">
+        <settingConfig type="numeric" min="40" max="4000" />
+    </setting>
+    <setting propertyKey="@Properties.Zone5maxValue" title="@Strings.Zone5maxValue_title">
+        <settingConfig type="numeric" min="40" max="4000" />
+    </setting>
+    <setting propertyKey="@Properties.Zone6maxValue" title="@Strings.Zone6maxValue_title">
+        <settingConfig type="numeric" min="40" max="4000" />
+    </setting>
+
+    <setting propertyKey="@Properties.bgMode" title="@Strings.BgModeTitle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.BgAuto</listEntry>
+            <listEntry value="1">@Strings.BgPlain</listEntry>
+            <listEntry value="2">@Strings.BgClear</listEntry>
+        </settingConfig>
+    </setting>
+
+</settings>

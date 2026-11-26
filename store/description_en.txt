@@ -1,0 +1,74 @@
+[Title]
+zzDashboardPlus - 2 values, zones, wind, buffer
+
+[Short description]
+Two data values of your choice in one field, plus a zone bar, wind and time buffer.
+
+[Description]
+A data field that shows two values of your choice, large and easy to read.
+Pick one for the top and one for the bottom from nearly forty items.
+Add one extra value and a heart rate (or power) zone bar in the same field, and a single data field fills one side of your screen.
+Built with the TitilliumWeb font for better readability on the move.
+A rebuilt version of zzDashboard.
+
+- Everything is calculated on the device. No phone connection needed.
+
+[Values you can choose (top and bottom)]
+- Speed: current, moving average, elapsed average, lap average, max.
+  The elapsed average includes stopped time, which is what you want for brevet pacing.
+- Power: 3 second power with average, lap, NP or IF
+- Cadence: current with average, lap or max, and cadence with heart rate on one line
+- Heart rate: current with average, lap or max
+- Time: elapsed, timer, remaining, ETA, 24 hour clock, time buffer
+- Distance: ridden, to destination, to next point, altitude, grade, total ascent, remaining ascent, up and down ascent difference
+- Electronic shifting: gear numbers and tooth counts
+
+[Extra value and zone bar]
+- One extra value is shown on the right side of the field: wind direction, heart rate zone, heart rate, power zone or grade.
+- Wind is relative to your heading. A red arrow pointing down is a headwind, a blue arrow pointing up is a tailwind.
+- The heart rate or power zone is drawn as a horizontal bar with a marker that moves to your current position in the zone.
+- Zones are calculated from your maximum heart rate or FTP, or you can type the zone boundaries yourself.
+- Heart rate zone methods: Garmin, Joe Friel, Andrew Coggan, USA Cycling, British Cycling, Strava. Power zones: Coggan or Stages.
+
+[Time buffer (for brevets)]
+- Set a cutoff speed and the field shows how far ahead of that pace you are, as +1:30 when ahead or -0:45 when behind.
+- While you follow a course it counts your progress along the course, so distance added by a wrong turn is not counted.
+- Riding without a course, set a target distance and the remaining distance, ETA and buffer are all based on it.
+- ETA uses your average speed including stops, so it does not slip backwards every time you take a break.
+- Remaining distance keeps counting down if you leave the course instead of dropping to zero, and a junction or GPS drift is not treated as leaving the course.
+
+[Automatic layout]
+- The field is split in two, one value above the other, each with its name on top.
+- Narrow fields center the values, wide fields spread them left and right. Font sizes are set for each screen resolution.
+- The same typeface as the other zz apps, so they look consistent side by side.
+
+[Settings]
+- Top value, bottom value
+- Extra value on or off, and which one
+- Heart rate zone bar, maximum heart rate, zone method, manual zone boundaries
+- Power zone bar, FTP, zone method, manual zone boundaries
+- Cutoff speed for the time buffer (0 = off)
+- Target distance for riding without a course (0 = off)
+- Distance and speed units follow your device settings.
+
+[Supported devices]
+Edge 540 / 550 / 840 / 850 / 1040 / 1050 / 1060
+
+Change settings in the Garmin Connect IQ app or Garmin Express.
+
+[What's new]
+v1.0.1
+- Background setting added (match device screen / plain black & white / transparent)
+  Addresses the data field background not matching built-in fields on Edge 1050/1060.
+v1.0.0
+- First release (a rebuilt version of zzDashboard)
+- Added support for Edge 550 / 850 / 1060
+- New time buffer value, with target distance and cutoff speed settings
+- Remaining distance and ETA keep counting when you leave the course
+- ETA is now based on average speed including stops
+- Fixed the field stopping about 30 seconds in when NP or IF was selected
+- Grade is smoothed over 9 seconds, and fixed right after a restart and while stopped
+- Lap speed is now distance divided by time, and lap cadence and heart rate skip zeros
+- Fixed the wind arrow always pointing straight ahead, and it now holds through short weather gaps
+- Fixed decimals sitting below the line in the font
+- Fixed speed rounding (29.96 showed as 29.0)
