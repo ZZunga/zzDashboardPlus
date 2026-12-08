@@ -1,0 +1,4 @@
+<fonts>
+	<font id="mainFont" filename="TitilliumWeb-dashboard-45.fnt" antialias="true"/>
+	<font id="bigFont" filename="TitilliumWeb-dashboard-58.fnt" antialias="true"/>
+</fonts>

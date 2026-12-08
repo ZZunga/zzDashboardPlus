@@ -1,6 +1,6 @@
 <properties>
 
-    <property id="appVersion" type="string">1.0.2</property>
+    <property id="appVersion" type="string">1.0.3</property>
 
     <property id="upperData" type="number">6</property>
     <property id="lowerData" type="number">16</property>
@@ -8,7 +8,7 @@
     <property id="limitSpeed" type = "double">15.0</property>
     <property id="goadDistance" type = "number">200</property>
 
-    <!-- 배경색: 0=기기 화면색에 맞춤(기본) 1=검정/흰색 그대로 2=투명(안 칠함) -->
+    <!-- 배경색: 0=기기 화면색에 맞춤(기본) 1=검정/흰색 그대로 (2=투명은 없앴다) -->
     <property id="bgMode" type="number">0</property>
 
     <property id="showExtraData" type="boolean">true</property>
@@ -17,8 +17,12 @@
     <property id="showPowerZoneBar" type="boolean">false</property>
 
     <property id="maxHeartRate" type = "number">180</property>
-    <property id="calcHeartZone" type ="boolean">true</property>
+    <!-- 심박존 계산기준 (이 값 하나로 정해진다):
+         0 기본 1 Joe Friel 2 Andrew Coggan 3 USA Cycling 4 British Cycling 5 Strava 6 Garmin
+         (0~6 은 위 최대심박으로 계산) / 8 기기 사용자 프로필 / 7 수동 입력(아래 Zone 값) -->
     <property id="calcTypeHZ" type="number">0</property>
+    <!-- 1.0.2 까지 쓰던 스위치 두 개. 설정 화면에서 뺐고 이전 값 이사에만 쓴다 -->
+    <property id="calcHeartZone" type ="boolean">true</property>
     <property id="manualHeartZone" type ="boolean">false</property>
     <property id="hrZone1minValue" type ="number">130</property>
     <property id="hrZone1maxValue" type ="number">160</property>
@@ -28,8 +32,11 @@
     <property id="hrZone5maxValue" type ="number">214</property>
 
     <property id="FTP" type = "number">200</property>
-    <property id="calcPowerZone" type ="boolean">true</property>
+    <!-- 파워존 계산기준: 0 Coggan(기본) 1 Stages (FTP 로 계산)
+         8 기기 사용자 프로필 / 7 수동 입력(아래 Zone 값) -->
     <property id="calcTypePZ" type="number">0</property>
+    <!-- 1.0.2 까지 쓰던 스위치 두 개. 설정 화면에서 뺐고 이전 값 이사에만 쓴다 -->
+    <property id="calcPowerZone" type ="boolean">true</property>
     <property id="manualPowerZone" type ="boolean">false</property>
     <property id="Zone1maxValue" type ="number">110</property>
     <property id="Zone2maxValue" type ="number">150</property>

@@ -91,6 +91,8 @@ class zzDashboardPlusView extends WatchUi.DataField {
     hidden var gEdgeModel = _edge1040;
     hidden var gFieldMode = _singleField;
     hidden var mBgMode = BG_AUTO;
+    // 기기 야간 모드. 배경이 투명일 때 밝기를 정하는 데 쓴다
+    hidden var mNightMode = false;
 
     hidden var mUpperMode = 0;
     hidden var mLowerMode = 0;
@@ -213,8 +215,9 @@ class zzDashboardPlusView extends WatchUi.DataField {
         zThreshold = null;
 
         var bm = Application.Properties.getValue("bgMode");
-        mBgMode = (bm instanceof Number && bm >= BG_AUTO && bm <= BG_CLEAR)
-                ? bm : BG_AUTO;
+        // 2(투명)로 저장해 둔 기기는 0(자동)으로 읽는다 - 안 칠하면 앞 화면 글자가 남는다
+        mBgMode = (bm instanceof Number && bm == BG_PLAIN) ? BG_PLAIN : BG_AUTO;
+        readNightMode();
         mShowExtraData = Application.Properties.getValue("showExtraData");
         mShowHeartZoneBar = Application.Properties.getValue("showHeartZoneBar");
         mShowPowerZoneBar = Application.Properties.getValue("showPowerZoneBar");
@@ -322,130 +325,206 @@ class zzDashboardPlusView extends WatchUi.DataField {
 
     }
 
-    function init_HRZ() {
-    
-        zThreshold = [0,0,0,0,0,0];
-        var manualHeartZone = Application.Properties.getValue("manualHeartZone");
-		var calcHeartZone = Application.Properties.getValue("calcHeartZone");
-		if (manualHeartZone) {
-            Application.Properties.setValue("calcHeartZone", false);
-			zThreshold[0] = Application.Properties.getValue("hrZone1minValue");
-			zThreshold[1] = Application.Properties.getValue("hrZone1maxValue");
-			zThreshold[2] = Application.Properties.getValue("hrZone2maxValue");
-			zThreshold[3] = Application.Properties.getValue("hrZone3maxValue");
-			zThreshold[4] = Application.Properties.getValue("hrZone4maxValue");
-			zThreshold[5] = Application.Properties.getValue("hrZone5maxValue");
-            return zThreshold;
-		}
-        if (calcHeartZone) {
-            Application.Properties.setValue("manualHeartZone", false);
-			var maxHR = Application.Properties.getValue("maxHeartRate").toFloat();
-			if (maxHR == null || maxHR == 0) { maxHR = 180; }
-			var calcTypeHZ = Application.Properties.getValue("calcTypeHZ");
-			switch(calcTypeHZ) {
-			case 1: // Coggan
-				zThreshold[0] = Math.floor(maxHR * 0.65);
-				zThreshold[1] = Math.floor(maxHR * 0.82);
-				zThreshold[2] = Math.floor(maxHR * 0.89);
-				zThreshold[3] = Math.floor(maxHR * 0.94);
-				zThreshold[4] = Math.floor(maxHR * 1.00);
-				zThreshold[5] = Math.floor(maxHR * 1.06);
-				return zThreshold;
-			case 2: // Friel
-				zThreshold[0] = Math.floor(maxHR * 0.50);
-				zThreshold[1] = Math.floor(maxHR * 0.69);
-				zThreshold[2] = Math.floor(maxHR * 0.84);
-				zThreshold[3] = Math.floor(maxHR * 0.95);
-				zThreshold[4] = Math.floor(maxHR * 1.06);
-				zThreshold[5] = Math.floor(maxHR * 1.1);
-				return zThreshold;
-			case 3: // USA
-				zThreshold[0] = Math.floor(maxHR * 0.50);
-				zThreshold[1] = Math.floor(maxHR * 0.66);
-				zThreshold[2] = Math.floor(maxHR * 0.73);
-				zThreshold[3] = Math.floor(maxHR * 0.84);
-				zThreshold[4] = Math.floor(maxHR * 0.91);
-				zThreshold[5] = Math.floor(maxHR * 1.1);
-				return zThreshold;
-			case 4: // British
-				zThreshold[0] = Math.floor(maxHR * 0.50);
-				zThreshold[1] = Math.floor(maxHR * 0.65);
-				zThreshold[2] = Math.floor(maxHR * 0.75);
-				zThreshold[3] = Math.floor(maxHR * 0.82);
-				zThreshold[4] = Math.floor(maxHR * 0.89);
-				zThreshold[5] = Math.floor(maxHR * 0.94);
-				return zThreshold;
-			case 5: // Strava
-				zThreshold[0] = Math.floor(maxHR * 0.50);
-				zThreshold[1] = Math.floor(maxHR * 0.59);
-				zThreshold[2] = Math.floor(maxHR * 0.78);
-				zThreshold[3] = Math.floor(maxHR * 0.875);
-				zThreshold[4] = Math.floor(maxHR * 0.97);
-				zThreshold[5] = Math.floor(maxHR * 1.1);
-				return zThreshold;
-			case 6: // Garmin
-				zThreshold[0] = Math.floor(maxHR * 0.5);
-				zThreshold[1] = Math.floor(maxHR * 0.6);
-				zThreshold[2] = Math.floor(maxHR * 0.7);
-				zThreshold[3] = Math.floor(maxHR * 0.8);
-				zThreshold[4] = Math.floor(maxHR * 0.9);
-				zThreshold[5] = Math.floor(maxHR * 1.0);
-				return zThreshold;
-			default:
-				zThreshold[0] = Math.floor(maxHR * 0.65);
-				zThreshold[1] = Math.floor(maxHR * 0.80);
-				zThreshold[2] = Math.floor(maxHR * 0.89);
-				zThreshold[3] = Math.floor(maxHR * 0.95);
-				zThreshold[4] = Math.floor(maxHR * 1.0);
-				zThreshold[5] = Math.floor(maxHR * 1.07);
-                return zThreshold;
-			}
-		}
-        return UserProfile.getHeartRateZones(UserProfile.HR_ZONE_SPORT_BIKING);
-    
+    // 기기 야간 모드 읽기 (API 4.1.2 이상에서만 값이 있다)
+    function readNightMode() {
+        var ds = System.getDeviceSettings();
+        mNightMode = (ds has :isNightModeEnabled) ? (ds.isNightModeEnabled == true) : false;
     }
 
-    function init_PWZ() {
+    // 심박존·파워존 계산기준 (calcTypeHZ / calcTypePZ). 값 하나로 정한다
+    //   심박: 0 기본 1 Joe Friel 2 Andrew Coggan 3 USA Cycling 4 British Cycling 5 Strava 6 Garmin
+    //   파워: 0 Coggan 1 Stages
+    //   공통: 7 수동 입력 (아래 Zone 값) / 8 기기 사용자 프로필
+    const CALC_MANUAL  = 7;
+    const CALC_PROFILE = 8;
 
-        zThreshold = [0,0,0,0,0,0,0];
-        var manualPowerZone = Application.Properties.getValue("manualPowerZone");
-        var calcPowerZone = Application.Properties.getValue("calcPowerZone");
-        var calcTypePZ = Application.Properties.getValue("calcTypePZ");
-        FTP = Application.Properties.getValue("FTP");
-        if (manualPowerZone) {
-            Application.Properties.setValue("calcPowerZone", false);
-            zThreshold[0] = Application.Properties.getValue("Zone1maxValue");
-            zThreshold[1] = Application.Properties.getValue("Zone2maxValue");
-            zThreshold[2] = Application.Properties.getValue("Zone3maxValue");
-            zThreshold[3] = Application.Properties.getValue("Zone4maxValue");
-            zThreshold[4] = Application.Properties.getValue("Zone5maxValue");
-            zThreshold[5] = Application.Properties.getValue("Zone6maxValue");
-            return zThreshold;
+    const HRZ_KEYS = ["hrZone1minValue", "hrZone1maxValue", "hrZone2maxValue",
+                      "hrZone3maxValue", "hrZone4maxValue", "hrZone5maxValue"];
+    const PWZ_KEYS = ["Zone1maxValue", "Zone2maxValue", "Zone3maxValue",
+                      "Zone4maxValue", "Zone5maxValue", "Zone6maxValue"];
+
+    // 계산기준(또는 최대심박·FTP)이 바뀌었는지 본다. 바뀌었으면 새 기준을 저장하고 true
+    function basisChanged(key, sig) {
+        var was = null;
+        try {
+            was = Application.Storage.getValue(key);
+        } catch (ex) {
         }
-        if (calcPowerZone) {
-            Application.Properties.setValue("manualPowerZone", false);
-            if (FTP == null || FTP == 0) { FTP=200; }
-            switch(calcTypePZ) {
-            case 1: 
-                zThreshold[0] = Math.floor(FTP * 0.59);
-                zThreshold[1] = Math.floor(FTP * 0.79);
-                zThreshold[2] = Math.floor(FTP * 0.9);
-                zThreshold[3] = Math.floor(FTP * 1.04);
-                zThreshold[4] = Math.floor(FTP * 1.2);
-                zThreshold[5] = Math.floor(FTP * 1.5);
-                return zThreshold;
-            default:
-                zThreshold[0] = Math.floor(FTP * 0.55);
-                zThreshold[1] = Math.floor(FTP * 0.75);
-                zThreshold[2] = Math.floor(FTP * 0.9);
-                zThreshold[3] = Math.floor(FTP * 1.05);
-                zThreshold[4] = Math.floor(FTP * 1.2);
-                zThreshold[5] = Math.floor(FTP * 1.5);
-                return zThreshold;
+        if (was instanceof Lang.Array && was.size() == 2
+                && was[0] == sig[0] && was[1] == sig[1]) {
+            return false;
+        }
+        try {
+            Application.Storage.setValue(key, sig);
+        } catch (ex) {
+        }
+        return true;
+    }
+
+    // 지금 쓰는 존을 설정의 Zone 값에 적어 둔다. 설정 화면에서 숫자로 볼 수 있고,
+    // 수동 입력으로 바꾸면 그 값에서 시작한다. 값이 다를 때만 쓴다
+    function recordZones(keys, b) {
+        try {
+            for (var i = 0; i < 6; i++) {
+                if (b[i] == null) { return; }
+                var v = b[i].toNumber();
+                if (Application.Properties.getValue(keys[i]) != v) {
+                    Application.Properties.setValue(keys[i], v);
+                }
+            }
+        } catch (ex) {
+        }
+    }
+
+    // 6개, 모두 양수, 오름차순일 때만 쓸 수 있는 값으로 본다
+    function zonesValid(b) {
+        if (b == null || !(b instanceof Lang.Array) || b.size() < 6) {
+            return false;
+        }
+        for (var i = 0; i < 6; i++) {
+            if (b[i] == null || b[i] <= 0) {
+                return false;
+            }
+            if (i > 0 && b[i] <= b[i - 1]) {
+                return false;
             }
         }
-        return [110,150,180,210,240,300];
+        return true;
+    }
 
+    function numProp(key, def) {
+        var v = Application.Properties.getValue(key);
+        return (v instanceof Number) ? v : def;
+    }
+
+    // 심박존 경계 6개 [Z1최소, Z1최대 ... Z5최대]
+    function init_HRZ() {
+
+        zThreshold = [0, 0, 0, 0, 0, 0];
+        var t = numProp("calcTypeHZ", 0);
+        if (t < 0 || t > CALC_PROFILE) { t = 0; }
+
+        if (t == CALC_MANUAL) {
+            for (var i = 0; i < 6; i++) {
+                zThreshold[i] = Application.Properties.getValue(HRZ_KEYS[i]);
+            }
+            basisChanged("dzHR", [-2, 0]);
+            if (zonesValid(zThreshold)) {
+                return zThreshold;
+            }
+            t = CALC_PROFILE;       // 수동 값이 뒤죽박죽이면 기기 프로필로
+        }
+
+        if (t == CALC_PROFILE) {
+            basisChanged("dzHR", [-1, 0]);
+            var z = UserProfile.getHeartRateZones(UserProfile.HR_ZONE_SPORT_BIKING);
+            if (zonesValid(z)) {
+                recordZones(HRZ_KEYS, z);   // 프로필은 가민 앱에서 바뀔 수 있다
+                return z;
+            }
+            t = 0;
+        }
+
+        var maxHR = numProp("maxHeartRate", 180);
+        if (maxHR <= 0) { maxHR = 180; }
+        var chg = basisChanged("dzHR", [t, maxHR]);
+        var m = maxHR.toFloat();
+        var pct;
+        switch (t) {
+        case 1:     // Joe Friel
+            pct = [0.65, 0.82, 0.89, 0.94, 1.00, 1.06];
+            break;
+        case 2:     // Andrew Coggan
+            pct = [0.50, 0.69, 0.84, 0.95, 1.06, 1.10];
+            break;
+        case 3:     // USA Cycling
+            pct = [0.50, 0.66, 0.73, 0.84, 0.91, 1.10];
+            break;
+        case 4:     // British Cycling
+            pct = [0.50, 0.65, 0.75, 0.82, 0.89, 0.94];
+            break;
+        case 5:     // Strava
+            pct = [0.50, 0.59, 0.78, 0.875, 0.97, 1.10];
+            break;
+        case 6:     // Garmin
+            pct = [0.50, 0.60, 0.70, 0.80, 0.90, 1.00];
+            break;
+        default:    // 기본
+            pct = [0.65, 0.80, 0.89, 0.95, 1.00, 1.07];
+            break;
+        }
+        for (var i = 0; i < 6; i++) {
+            zThreshold[i] = Math.floor(m * pct[i]);
+        }
+        if (chg) {
+            recordZones(HRZ_KEYS, zThreshold);
+        }
+        return zThreshold;
+    }
+
+    // 파워존 경계 6개 [Z1최대 ... Z6최대]
+    function init_PWZ() {
+
+        zThreshold = [0, 0, 0, 0, 0, 0, 0];
+        FTP = numProp("FTP", 200);
+        if (FTP <= 0) { FTP = 200; }
+        var t = numProp("calcTypePZ", 0);
+        if (t > 1 && t != CALC_MANUAL && t != CALC_PROFILE) { t = 0; }
+
+        if (t == CALC_MANUAL) {
+            for (var i = 0; i < 6; i++) {
+                zThreshold[i] = Application.Properties.getValue(PWZ_KEYS[i]);
+            }
+            basisChanged("dzPW", [-2, 0]);
+            if (zonesValid(zThreshold)) {
+                return zThreshold;
+            }
+            t = CALC_PROFILE;
+        }
+
+        if (t == CALC_PROFILE) {
+            basisChanged("dzPW", [-1, 0]);
+            var z = profilePowerZones();
+            if (zonesValid(z)) {
+                recordZones(PWZ_KEYS, z);
+                return z;
+            }
+            t = 0;
+        }
+
+        var chg = basisChanged("dzPW", [t, FTP]);
+        var f = FTP.toFloat();
+        var pct = (t == 1) ? [0.59, 0.79, 0.90, 1.04, 1.20, 1.50]    // Stages
+                           : [0.55, 0.75, 0.90, 1.05, 1.20, 1.50];   // Coggan
+        for (var i = 0; i < 6; i++) {
+            zThreshold[i] = Math.floor(f * pct[i]);
+        }
+        if (chg) {
+            recordZones(PWZ_KEYS, zThreshold);
+        }
+        return zThreshold;
+    }
+
+    // 기기 사용자 프로필의 파워존 (자전거 고정). 가민은 존 경계를 여러 개 주므로
+    // 맨 앞 하한을 빼고 Z1~Z6 최대 6개를 쓴다
+    function profilePowerZones() {
+        try {
+            if (!(UserProfile has :getPowerZones)) {
+                return null;
+            }
+            var z = UserProfile.getPowerZones(UserProfile.HR_ZONE_SPORT_BIKING);
+            if (z == null) {
+                return null;
+            }
+            if (z.size() >= 7) {
+                return [z[1], z[2], z[3], z[4], z[5], z[6]];
+            }
+            if (z.size() == 6) {
+                return [z[0], z[1], z[2], z[3], z[4], z[5]];
+            }
+        } catch (ex) {
+        }
+        return null;
     }
 
     function onLayout(dc as Dc) as Void {
@@ -516,6 +595,34 @@ class zzDashboardPlusView extends WatchUi.DataField {
             case 282: // height : 470, 234, 187,186, 155,154, 116,115, 93,92
                 gEdgeModel = _edge1040;
                 if (height > 180) {
+                    gFieldMode = _quadrupleField;
+                } else {
+                    gFieldMode = _doubleField;
+                }
+                break;
+            // Edge Explore 3, Explore 3 Plus (360 x 640). 420 쪽 배치를 쓴다
+            case 179: // 반쪽 폭
+            case 180:
+                gEdgeModel = _edge850;
+                gFieldMode = _singleField;
+                break;
+            case 360: // height : 640, 319, 212,211, 159,158
+                gEdgeModel = _edge850;
+                if (height > 248) {
+                    gFieldMode = _quadrupleField;
+                } else {
+                    gFieldMode = _doubleField;
+                }
+                break;
+            // Edge MTB (240 x 320). 246 쪽 배치를 쓴다
+            case 119: // 반쪽 폭
+            case 120:
+                gEdgeModel = _edge840;
+                gFieldMode = _singleField;
+                break;
+            case 240: // height : 320, 159, 106, 79, 66,64,63,62
+                gEdgeModel = _edge840;
+                if (height > 119) {
                     gFieldMode = _quadrupleField;
                 } else {
                     gFieldMode = _doubleField;
@@ -2371,20 +2478,18 @@ class zzDashboardPlusView extends WatchUi.DataField {
         // 배경색 (설정 bgMode)
         //   0 자동  : 1050·1060 은 기기 화면과 같은 색으로 칠한다 (#17181D / #DCDCDC)
         //   1 그대로 : 기기가 알려준 검정·흰색 그대로
-        //   2 투명  : 칠하지 않아 기기 배경이 그대로 비친다
         var sysBg = getBackgroundColor();
         var sysClear = (sysBg == Graphics.COLOR_TRANSPARENT);   // 기기가 "투명"이라고 알려준 경우
-        var bgIsBlack = (sysBg == Graphics.COLOR_BLACK || sysClear);
+        // 투명이면 배경색으로 주야를 알 수 없으니 기기 야간 모드를 본다
+        if (sysClear) { readNightMode(); }
+        var bgIsBlack = (sysBg == Graphics.COLOR_BLACK) || (sysClear && mNightMode);
         var soft = (mBgMode == BG_AUTO) && (gEdgeModel == _edge1050);   // 1050 / 1060
+        // 밝은 배경은 1050/1060 도 순흰색이다 (전에 0xDCDCDC 로 칠했더니 회색으로 보인다는 제보)
         var backgroundColor = bgIsBlack ? (soft ? 0x17181D : Graphics.COLOR_BLACK)
-                                        : (soft ? 0xDCDCDC : Graphics.COLOR_WHITE);
-        var textColor = bgIsBlack ? Graphics.COLOR_WHITE
-                                  : (soft ? 0x313152 : Graphics.COLOR_BLACK);
-        // 지우기만 투명으로 (backgroundColor 는 도형 속을 파낼 때 쓰므로 실제 색 유지)
+                                        : Graphics.COLOR_WHITE;
+        var textColor = bgIsBlack ? Graphics.COLOR_WHITE : Graphics.COLOR_BLACK;
+        // 늘 칠한다. 칠하지 않으면 앞 화면 글자가 안 지워져 겹쳐 보인다
         var clearColor = backgroundColor;
-        if (mBgMode == BG_CLEAR || (mBgMode == BG_AUTO && sysClear)) {
-            clearColor = Graphics.COLOR_TRANSPARENT;
-        }
         var colors = {
             :backgroundColor => backgroundColor,
             :bgIsBlack => bgIsBlack,

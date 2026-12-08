@@ -14,7 +14,9 @@
 
     <string id="showHeartZoneBar_title">Show Heart Zone Bar</string>
     <string id="calcHeartZone_title">Calculate HR Zone from max. HR</string>
-	<string id="calcTypeHZ_title">Select calculation methods of HZ</string>
+	<string id="calcTypeHZ_title">Heart rate zone basis</string>
+	<string id="profileZone">Device user profile</string>
+	<string id="manualZone">Manual entry</string>
 	<string id="GarminHZ">Garmin method(50%,60%,70%,80%,90%,100%)</string>
 	<string id="JeoFrielHZ">Jeo Friel method(65%,82%,89%,94%,100%,106%)</string>
 	<string id="AndrewCogganHZ">Andrew Coggan method+(50%,69%,84%,95%,106%,110%)</string>
@@ -33,7 +35,7 @@
 
     <string id="showPowerZoneBar_title">Show Power Zone Bar</string>
     <string id="calcPowerZone_title">Calculate POWER Zone from FTP</string>
-	<string id="calcTypePZ_title">Select calculation methods of POWER Zone</string>
+	<string id="calcTypePZ_title">Power zone basis</string>
 	<string id="StagesPZ">Stages Power Zone(59%,79%,90%,104%,120%,150%)</string>
 	<string id="DefaultPZ">Default(Coggan) Power Zone(55%,75%,90%,105%,120%,150%)</string>
     <string id="FTP_title">Input FTP(W)</string>

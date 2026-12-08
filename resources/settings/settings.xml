@@ -110,25 +110,21 @@
     <setting propertyKey="@Properties.showHeartZoneBar" title="@Strings.showHeartZoneBar_title">
         <settingConfig type="boolean" />
     </setting>
-    <setting propertyKey="@Properties.calcHeartZone" title="@Strings.calcHeartZone_title">
-        <settingConfig type="boolean" />
-    </setting>
     <setting propertyKey="@Properties.calcTypeHZ" title="@Strings.calcTypeHZ_title">
         <settingConfig type="list">
             <listEntry value="0">@Strings.DefaultHZ</listEntry>
+			<listEntry value="8">@Strings.profileZone</listEntry>
             <listEntry value="1">@Strings.JeoFrielHZ</listEntry>
             <listEntry value="2">@Strings.AndrewCogganHZ</listEntry>
             <listEntry value="3">@Strings.UsaCyclingHZ</listEntry>
             <listEntry value="4">@Strings.BritishCyclingHZ</listEntry>
             <listEntry value="5">@Strings.StravaHZ</listEntry>
             <listEntry value="6">@Strings.GarminHZ</listEntry>
+			<listEntry value="7">@Strings.manualZone</listEntry>
         </settingConfig>
     </setting>
     <setting propertyKey="@Properties.maxHeartRate" title="@Strings.maxHeartRate_title">
         <settingConfig type="numeric" min="50" max="250" />
-    </setting>
-    <setting propertyKey="@Properties.manualHeartZone" title="@Strings.manualHeartZone_title">
-        <settingConfig type="boolean" />
     </setting>
     <setting propertyKey="@Properties.hrZone1minValue" title="@Strings.hrZone1minValue_title">
         <settingConfig type="numeric" min="50" max="250" />
@@ -152,20 +148,16 @@
     <setting propertyKey="@Properties.showPowerZoneBar" title="@Strings.showPowerZoneBar_title">
         <settingConfig type="boolean" />
     </setting>
-    <setting propertyKey="@Properties.calcPowerZone" title="@Strings.calcPowerZone_title">
-        <settingConfig type="boolean" />
-    </setting>
     <setting propertyKey="@Properties.calcTypePZ" title="@Strings.calcTypePZ_title">
         <settingConfig type="list">
             <listEntry value="0">@Strings.DefaultPZ</listEntry>
+			<listEntry value="8">@Strings.profileZone</listEntry>
             <listEntry value="1">@Strings.StagesPZ</listEntry>
+			<listEntry value="7">@Strings.manualZone</listEntry>
         </settingConfig>
     </setting>
     <setting propertyKey="@Properties.FTP" title="@Strings.FTP_title">
         <settingConfig type="numeric" min="40" max="4000" />
-    </setting>
-    <setting propertyKey="@Properties.manualPowerZone" title="@Strings.manualPowerZone_title">
-        <settingConfig type="boolean" />
     </setting>
     <setting propertyKey="@Properties.Zone1maxValue" title="@Strings.Zone1maxValue_title">
         <settingConfig type="numeric" min="40" max="4000" />
@@ -190,7 +182,6 @@
         <settingConfig type="list">
             <listEntry value="0">@Strings.BgAuto</listEntry>
             <listEntry value="1">@Strings.BgPlain</listEntry>
-            <listEntry value="2">@Strings.BgClear</listEntry>
         </settingConfig>
     </setting>
 
